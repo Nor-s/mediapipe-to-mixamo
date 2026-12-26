@@ -1,55 +1,24 @@
-# **MP2MM v0.0.4**
+# MediaPipe to Mixamo (MP2MM)
 
-## SEE
+MediaPipe로 영상의 자세와 손가락을 추적하고 모델용 애니메이션 JSON을 생성하는 Python 도구입니다.
 
-this project is deprecated
+## 실행
 
-- see this project: [Anim](https://github.com/Nor-s/Anim)
-    - [Anim/py_module](https://github.com/Nor-s/Anim/tree/master/py_module)
+Windows에서 Python 3.13을 설치하고 프로젝트 폴더에서 `build.bat`을 실행하세요. 생성된 `dist/mp2mm/mp2mm.exe`를 실행합니다. 패키징 없이 실행하려면 가상 환경에 `mp2mm-requirements.txt`를 설치한 뒤 `python src/main.py`를 실행하세요.
 
+입력 모델은 Pixel3D에서 내보낸 바인딩 포즈 JSON입니다. PNG, GIF, 동영상 또는 YouTube URL을 선택하고 출력 JSON 위치를 지정하세요. YouTube 변환에는 패키지에 포함되는 Node.js 런타임과 인터넷 연결이 필요합니다.
 
+웹캠 실시간 연결은 Pixel3D의 Live webcam에서 시작합니다. 이 모드는 Pixel3D가 내보낸 모델 JSON을 `--arg1`로 전달해 실행합니다. 녹화 제어는 연결된 MP2MM 창에서 수행합니다.
 
-## mp2mm
+## 폴더
 
-![](./screenshot/cap.png)
+- `src/main.py` — GUI
+- `src/helper/` — 자세 변환, 손 추적, 녹화
+- `src/models/` — MediaPipe Tasks 모델
+- `src/pyqt_gui/` — Qt UI
+- `mp2mm_hooks/` — 패키징 훅
+- `mp2mm.spec` — PyInstaller 설정
 
--   result (on pixel3D)
+## Git
 
-![](./screenshot/animation_2.gif)
-
-## v0.0.4 => v0.0.4 update
-
-- accuracy improvement
-- Add YouTube url
-- Fix error : mediapipe with as
-
-## feature
-
--   mediapipe to mixamo animation data (can load to Pixel3D)
-
--   root motion on/off (move hip)
-
--   gif, mp4, avi, youtube ...
-
-## todo
-
--   hand, foot: accuracy improvement
-
--   webcam => pixel3D
-
--   fbx export (maybe pixel3D feature)
-
-## input
-
--   model binding pose data
-
-    -   sample_input_data/zom_model.json: [pixel3d](https://github.com/Nor-s/Pixel3D)->debug->model to json
-
--   video file
-    -   sample_input_data/figure.gif [link](https://news.yahoo.com/gif-guide-figure-skaters-39-jumps-olympics-171900531.html)
-
-## references
-
-https://medium.com/@junyingw/how-to-use-mocap-data-to-animate-your-own-avatars-in-maya-889550138365
-
-https://knowledge.autodesk.com/support/maya/learn-explore/caas/CloudHelp/cloudhelp/2018/ENU/Maya-CharacterAnimation/files/GUID-5DEFC6E5-033C-45D5-9A0E-224E7A35131B-htm.html
+이 저장소의 `.gitattributes`는 Git 필터를 비활성화합니다. Tasks 모델은 일반 Git 파일로 저장됩니다. 각 모델은 GitHub의 100 MiB 단일 파일 제한보다 작습니다. 가상 환경과 빌드 결과는 `.gitignore`로 제외됩니다.

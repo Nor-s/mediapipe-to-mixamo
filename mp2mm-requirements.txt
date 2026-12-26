@@ -1,0 +1,14 @@
+mediapipe==0.10.35
+numpy==2.3.5
+opencv-contrib-python==4.14.0.94
+pyglm==2.8.5
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib>=2024.6
+protobuf==4.25.8
+setuptools==80.9.0
+PyQt5==5.15.11
+PyQt5-Qt5==5.15.2
+PyQt5-sip==12.20.2
+Pillow==13.0.0
+yt-dlp[default]==2026.12.12
+nodejs-wheel==24.19.0

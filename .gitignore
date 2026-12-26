@@ -1,4 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 build/
 dist/
-.ipynb_checkpoints/
-__pycache__/
+*.spec.bak
+*.tmp
+.pixel3d-live/
